@@ -128,10 +128,10 @@
 
     function generateWorksheet() {
       const rawStudentName = studentNameInput.value.trim().toUpperCase();
-      document.getElementById('displayName').innerText = rawStudentName || 'STUDENT NAME';
+      document.getElementById('displayName').innerText = rawStudentName;
 
       const rawTracingText = tracingTextInput.value.trim().toUpperCase();
-      const textToTrace = rawTracingText || rawStudentName || 'PRACTICE';
+      const textToTrace = rawTracingText || rawStudentName;
 
       const container = document.getElementById('tracingContainer');
       container.innerHTML = '';
