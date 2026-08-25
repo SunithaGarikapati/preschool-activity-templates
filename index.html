@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Name Tracing Worksheet Generator</title>
-  <!-- Tailwind CSS for styling -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* Hide input controls when printing */
+    /* Hide input controls & navigation when printing */
     @media print {
       .no-print { display: none !important; }
       body { background: white !important; padding: 0 !important; }
@@ -15,76 +15,69 @@
     }
   </style>
 </head>
-<body class="bg-slate-100 font-sans text-slate-800">
+<body class="bg-slate-100 font-sans text-slate-800 min-h-screen">
 
-  <!-- Combined Top Navigation Bar & Side Drawer Controls -->
-<header class="bg-slate-800 text-white p-4 flex justify-between items-center shadow-md">
-  <div class="flex items-center gap-3">
-    <!-- Hamburger Button for Side Drawer -->
-    <button onclick="toggleSideMenu()" class="text-white hover:text-indigo-300 focus:outline-none text-2xl p-1 cursor-pointer" title="Open Side Menu">
-      ☰
-    </button>
-    <span class="font-bold text-lg tracking-wide">Studio Hub</span>
-  </div>
-  
-  <!-- Top Navigation Bar Links -->
-  <nav class="flex gap-6 text-sm font-semibold">
-    <a href="index.html" class="text-indigo-400 hover:underline">🎉 Party Planner</a>
-    <a href="tracing.html" class="hover:text-indigo-300 transition">✏️ Name Tracing Generator</a>
-  </nav>
-</header>
-
-<!-- Side Menu Backdrop Overlay -->
-<div id="menuOverlay" onclick="toggleSideMenu()" class="fixed inset-0 bg-black/50 z-40 hidden transition-opacity"></div>
-
-<!-- Slide-out Side Menu Drawer -->
-<aside id="sideMenu" class="fixed top-0 left-0 w-64 h-full bg-slate-900 text-white z-50 transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl">
-  <div class="p-5 flex justify-between items-center border-b border-slate-700">
-    <h2 class="text-xl font-bold text-indigo-400">Navigation</h2>
-    <button onclick="toggleSideMenu()" class="text-slate-400 hover:text-white text-2xl font-bold cursor-pointer">✕</button>
-  </div>
-  <nav class="p-4 space-y-3 font-semibold text-sm">
-    <a href="index.html" class="block p-3 rounded-lg bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600 hover:text-white transition">
-      🎉 Party Planner Hub
-    </a>
-    <a href="tracing.html" class="block p-3 rounded-lg hover:bg-slate-800 hover:text-indigo-300 transition">
-      ✏️ Name Tracing Generator
-    </a>
-  </nav>
-</aside>
-
-<!-- Side Menu JavaScript Toggle -->
-<script>
-  function toggleSideMenu() {
-    const menu = document.getElementById('sideMenu');
-    const overlay = document.getElementById('menuOverlay');
-    const isOpen = !menu.classList.contains('-translate-x-full');
+  <!-- Combined Top Navigation Bar & Side Drawer Controls (Hidden on Print) -->
+  <header class="no-print bg-slate-800 text-white p-4 flex justify-between items-center shadow-md relative z-30 mb-6">
+    <div class="flex items-center gap-3">
+      <!-- Hamburger Button for Side Drawer -->
+      <button onclick="toggleSideMenu()" class="text-white hover:text-indigo-300 focus:outline-none text-2xl p-1 cursor-pointer" title="Open Side Menu">
+        ☰
+      </button>
+      <span class="font-bold text-lg tracking-wide">Studio Hub</span>
+    </div>
     
-    if (isOpen) {
-      menu.classList.add('-translate-x-full');
-      overlay.classList.add('hidden');
-    } else {
-      menu.classList.remove('-translate-x-full');
-      overlay.classList.remove('hidden');
-    }
-  }
-</script>
+    <!-- Top Navigation Bar Links -->
+    <nav class="flex gap-6 text-sm font-semibold">
+      <a href="index.html" class="hover:text-indigo-300 transition">🎉 Party Planner</a>
+      <a href="tracing.html" class="text-indigo-400 hover:underline">✏️ Name Tracing Generator</a>
+    </nav>
+  </header>
 
-  <!-- Rest of your index.html content below -->
+  <!-- Side Menu Backdrop Overlay (Hidden on Print) -->
+  <div id="menuOverlay" onclick="toggleSideMenu()" class="no-print fixed inset-0 bg-black/50 z-40 hidden transition-opacity"></div>
 
-  <div class="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-md print-area">
+  <!-- Slide-out Side Menu Drawer (Hidden on Print) -->
+  <aside id="sideMenu" class="no-print fixed top-0 left-0 w-64 h-full bg-slate-900 text-white z-50 transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl">
+    <div class="p-5 flex justify-between items-center border-b border-slate-700">
+      <h2 class="text-xl font-bold text-indigo-400">Navigation</h2>
+      <button onclick="toggleSideMenu()" class="text-slate-400 hover:text-white text-2xl font-bold cursor-pointer">✕</button>
+    </div>
+    <nav class="p-4 space-y-3 font-semibold text-sm">
+      <a href="index.html" class="block p-3 rounded-lg hover:bg-slate-800 hover:text-indigo-300 transition">
+        🎉 Party Planner Hub
+      </a>
+      <a href="tracing.html" class="block p-3 rounded-lg bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600 hover:text-white transition">
+        ✏️ Name Tracing Generator
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Worksheet Generator Container -->
+  <div class="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-md print-area mb-12">
     
     <!-- Controls Section (Hidden during print) -->
     <div class="no-print mb-8 border-b pb-6">
       <h1 class="text-3xl font-extrabold text-indigo-600 mb-2">✏️ Name Tracing Worksheet Generator</h1>
-      <p class="text-sm text-slate-500 mb-4">Type a child's name to instantly generate printable handwriting tracing lines.</p>
+      <p class="text-sm text-slate-500 mb-4">Enter the student's name for the header and custom text for the tracing practice rows.</p>
       
-      <div class="flex flex-col sm:flex-row gap-3">
-        <input type="text" id="nameInput" value="ALEX" placeholder="Enter Child's Name..." class="border border-slate-300 p-3 rounded-lg text-lg w-full font-bold uppercase tracking-wider text-slate-700 shadow-sm focus:ring-2 focus:ring-indigo-500 outline-none"/>
-        <button onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-lg shadow-md transition flex items-center justify-center gap-2 whitespace-nowrap">
-          🖨️ Print Worksheet
-        </button>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <!-- Input 1: Student Name -->
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Student Name (Worksheet Header)</label>
+          <input type="text" id="studentNameInput" value="ALEX" placeholder="e.g. ALEX" class="border border-slate-300 p-3 rounded-lg text-lg w-full font-bold uppercase tracking-wider text-slate-700 shadow-sm focus:ring-2 focus:ring-indigo-500 outline-none"/>
+        </div>
+
+        <!-- Input 2: Custom Tracing Text -->
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Custom Tracing Text</label>
+          <input type="text" id="tracingTextInput" value="ALEX" placeholder="e.g. ALEX or SIGHT WORDS" class="border border-slate-300 p-3 rounded-lg text-lg w-full font-bold uppercase tracking-wider text-slate-700 shadow-sm focus:ring-2 focus:ring-indigo-500 outline-none"/>
+        </div>
       </div>
+
+      <button onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-lg shadow-md transition flex items-center justify-center gap-2 w-full sm:w-auto">
+        🖨️ Print Worksheet
+      </button>
     </div>
 
     <!-- Printable Worksheet Area -->
@@ -111,24 +104,42 @@
 
   </div>
 
+  <!-- JavaScript Section -->
   <script>
-    const nameInput = document.getElementById('nameInput');
-    nameInput.addEventListener('input', generateWorksheet);
+    // Side Menu Toggle Function
+    function toggleSideMenu() {
+      const menu = document.getElementById('sideMenu');
+      const overlay = document.getElementById('menuOverlay');
+      const isHidden = menu.classList.contains('-translate-x-full');
+      
+      if (isHidden) {
+        menu.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        menu.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    // Worksheet Generator Logic
+    const studentNameInput = document.getElementById('studentNameInput');
+    const tracingTextInput = document.getElementById('tracingTextInput');
+
+    studentNameInput.addEventListener('input', generateWorksheet);
+    tracingTextInput.addEventListener('input', generateWorksheet);
 
     function generateWorksheet() {
-      // Format input text
-      const rawName = nameInput.value.trim().toUpperCase();
-      const name = rawName || 'ALEX';
-      
-      document.getElementById('displayName').innerText = name;
+      const rawStudentName = studentNameInput.value.trim().toUpperCase();
+      document.getElementById('displayName').innerText = rawStudentName || 'STUDENT NAME';
+
+      const rawTracingText = tracingTextInput.value.trim().toUpperCase();
+      const textToTrace = rawTracingText || rawStudentName || 'PRACTICE';
+
       const container = document.getElementById('tracingContainer');
       container.innerHTML = '';
 
-      // Generate 5 handwriting practice rows
       for (let i = 1; i <= 5; i++) {
         const isModel = i === 1;
-        
-        // Stroke settings: solid for model line, dotted/dashed for tracing lines
         const strokeDash = isModel ? 'none' : '6 6';
         const opacity = isModel ? '1.0' : (i === 5 ? '0.25' : '0.5');
         const rowLabel = isModel ? 'SOLID MODEL' : `TRACE LINE ${i - 1}`;
@@ -137,13 +148,11 @@
           <div class="relative pt-3">
             <span class="text-[10px] font-bold text-slate-400 absolute top-0 left-0 uppercase">${rowLabel}</span>
             <svg class="w-full h-24" viewBox="0 0 600 100" preserveAspectRatio="xMinYMid meet">
-              <!-- Top Line (Solid Slate) -->
+              <!-- Top Baseline -->
               <line x1="0" y1="15" x2="600" y2="15" stroke="#94a3b8" stroke-width="2"/>
-              
-              <!-- Middle Dashed Line (Dashed Slate) -->
+              <!-- Middle Dashed Line -->
               <line x1="0" y1="50" x2="600" y2="50" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5"/>
-              
-              <!-- Baseline (Solid Slate) -->
+              <!-- Bottom Baseline -->
               <line x1="0" y1="85" x2="600" y2="85" stroke="#94a3b8" stroke-width="2"/>
 
               <!-- Tracing Text -->
@@ -157,7 +166,7 @@
                     stroke-width="2.5" 
                     stroke-dasharray="${strokeDash}" 
                     opacity="${opacity}">
-                ${name}
+                ${textToTrace}
               </text>
             </svg>
           </div>
