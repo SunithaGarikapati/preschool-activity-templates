@@ -17,11 +17,58 @@
 </head>
 <body class="bg-slate-100 font-sans text-slate-800">
 
-  <!-- Navigation Bar -->
-  <nav class="bg-slate-800 text-white p-4 flex justify-center gap-6 text-sm font-semibold shadow-md">
-    <a href="index.html" class="text-indigo-400 hover:underline">🎉 Name Tracing Generator</a>
-    <a href="tracing.html" class="hover:text-indigo-300">✏️ Any Text Tracing Generator</a>
+  <!-- Combined Top Navigation Bar & Side Drawer Controls -->
+<header class="bg-slate-800 text-white p-4 flex justify-between items-center shadow-md">
+  <div class="flex items-center gap-3">
+    <!-- Hamburger Button for Side Drawer -->
+    <button onclick="toggleSideMenu()" class="text-white hover:text-indigo-300 focus:outline-none text-2xl p-1 cursor-pointer" title="Open Side Menu">
+      ☰
+    </button>
+    <span class="font-bold text-lg tracking-wide">Studio Hub</span>
+  </div>
+  
+  <!-- Top Navigation Bar Links -->
+  <nav class="flex gap-6 text-sm font-semibold">
+    <a href="index.html" class="text-indigo-400 hover:underline">🎉 Party Planner</a>
+    <a href="tracing.html" class="hover:text-indigo-300 transition">✏️ Name Tracing Generator</a>
   </nav>
+</header>
+
+<!-- Side Menu Backdrop Overlay -->
+<div id="menuOverlay" onclick="toggleSideMenu()" class="fixed inset-0 bg-black/50 z-40 hidden transition-opacity"></div>
+
+<!-- Slide-out Side Menu Drawer -->
+<aside id="sideMenu" class="fixed top-0 left-0 w-64 h-full bg-slate-900 text-white z-50 transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl">
+  <div class="p-5 flex justify-between items-center border-b border-slate-700">
+    <h2 class="text-xl font-bold text-indigo-400">Navigation</h2>
+    <button onclick="toggleSideMenu()" class="text-slate-400 hover:text-white text-2xl font-bold cursor-pointer">✕</button>
+  </div>
+  <nav class="p-4 space-y-3 font-semibold text-sm">
+    <a href="index.html" class="block p-3 rounded-lg bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600 hover:text-white transition">
+      🎉 Party Planner Hub
+    </a>
+    <a href="tracing.html" class="block p-3 rounded-lg hover:bg-slate-800 hover:text-indigo-300 transition">
+      ✏️ Name Tracing Generator
+    </a>
+  </nav>
+</aside>
+
+<!-- Side Menu JavaScript Toggle -->
+<script>
+  function toggleSideMenu() {
+    const menu = document.getElementById('sideMenu');
+    const overlay = document.getElementById('menuOverlay');
+    const isOpen = !menu.classList.contains('-translate-x-full');
+    
+    if (isOpen) {
+      menu.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+    } else {
+      menu.classList.remove('-translate-x-full');
+      overlay.classList.remove('hidden');
+    }
+  }
+</script>
 
   <!-- Rest of your index.html content below -->
 
